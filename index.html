@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Environmental Change Detection for Real-World Change Analysis | ECCV 2026</title>
+  <meta name="title" content="Environmental Change Detection for Real-World Change Analysis | ECCV 2026">
+  <meta name="description" content="Environmental Change Detection removes predefined, aligned query-reference pairs and detects changes by exploring a shared database of past environmental observations.">
+  <meta name="keywords" content="environmental change detection, scene change detection, semantic segmentation, visual place recognition, computer vision, robotics">
+  <meta name="author" content="Kyusik Cho, Suhan Woo, Hongje Seong, Euntai Kim">
+
+  <meta name="citation_title" content="Environmental Change Detection for Real-World Change Analysis">
+  <meta name="citation_author" content="Cho, Kyusik">
+  <meta name="citation_author" content="Woo, Suhan">
+  <meta name="citation_author" content="Seong, Hongje">
+  <meta name="citation_author" content="Kim, Euntai">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="European Conference on Computer Vision (ECCV 2026)">
+  <meta name="citation_pdf_url" content="static/pdfs/ECD_main.pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Environmental Change Detection for Real-World Change Analysis | ECCV 2026">
+  <meta property="og:description" content="Environmental Change Detection for Real-World Change Analysis">
+  <meta property="og:site_name" content="Environmental Change Detection">
+
+  <link rel="stylesheet" href="static/css/site.css">
+  <style>
+    .hero h1 { margin-bottom: 12px; }
+    .venue {
+      margin: 0 0 20px;
+      color: var(--text, #202124);
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .authors a { color: inherit; text-decoration: none; }
+    .authors a:hover, .authors a:focus-visible { text-decoration: underline; }
+  </style>
+  <script defer src="static/js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Environmental Change Detection for Real-World Change Analysis",
+    "description": "Environmental Change Detection removes predefined, aligned query-reference pairs and detects changes by exploring a shared database of past environmental observations.",
+    "author": [
+      {"@type": "Person", "name": "Kyusik Cho", "url": "https://kyusik-cho.github.io/", "affiliation": {"@type": "Organization", "name": "Yonsei University"}},
+      {"@type": "Person", "name": "Suhan Woo", "url": "https://suhan-woo.github.io/", "affiliation": {"@type": "Organization", "name": "Yonsei University"}},
+      {"@type": "Person", "name": "Hongje Seong", "url": "https://hongje.github.io/", "affiliation": {"@type": "Organization", "name": "University of Seoul"}},
+      {"@type": "Person", "name": "Euntai Kim", "url": "https://cilab.yonsei.ac.kr/", "affiliation": [{"@type": "Organization", "name": "Yonsei University"}, {"@type": "Organization", "name": "Korea Institute of Science and Technology"}]}
+    ],
+    "isPartOf": {"@type": "CreativeWork", "name": "European Conference on Computer Vision (ECCV 2026)"},
+    "datePublished": "2026",
+    "keywords": ["environmental change detection", "scene change detection", "semantic segmentation", "visual place recognition"],
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="container hero-container">
+      <h1>Environmental Change Detection<br><span class="title-secondary">for Real-World Change Analysis</span></h1>
+
+      <p class="venue">ECCV 2026</p>
+
+      <div class="authors" aria-label="Authors">
+        <span><a href="https://kyusik-cho.github.io/" target="_blank" rel="noopener noreferrer">Kyusik Cho</a><sup>1</sup></span>
+        <span><a href="https://suhan-woo.github.io/" target="_blank" rel="noopener noreferrer">Suhan Woo</a><sup>1</sup></span>
+        <span><a href="https://hongje.github.io/" target="_blank" rel="noopener noreferrer">Hongje Seong</a><sup>2*</sup></span>
+        <span><a href="https://cilab.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer">Euntai Kim</a><sup>1,3*</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup> Yonsei University</span>
+        <span><sup>2</sup> University of Seoul</span>
+        <span><sup>3</sup> Korea Institute of Science and Technology</span>
+      </div>
+      <p class="corresponding"><sup>*</sup> Corresponding authors</p>
+
+      <nav class="publication-links" aria-label="Publication links">
+        <a class="pill-button" href="static/pdfs/ECD_main.pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM13 3.5V7h3.5M9 12h6M9 16h6"/></svg>
+          <span>Paper</span>
+        </a>
+        <a class="pill-button" href="static/pdfs/ECD_supplementary.pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg>
+          <span>Supplementary</span>
+        </a>
+        <a class="pill-button" href="https://github.com/kyusik-cho/ECD" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7M15.3 21v-3.5c0-1 .1-1.7-.5-2.4 2.8-.3 5.7-1.4 5.7-6.2A4.8 4.8 0 0 0 19.2 5a4.5 4.5 0 0 0-.1-3.8S18 1 15.3 2.7a13 13 0 0 0-6.6 0C6 1 4.9 1.2 4.9 1.2A4.5 4.5 0 0 0 4.8 5a4.8 4.8 0 0 0-1.3 3.9c0 4.8 2.9 5.9 5.7 6.2-.4.4-.6.9-.7 1.5V21"/></svg>
+          <span>Code</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="teaser-section">
+      <div class="container wide-container">
+        <figure class="hero-figure">
+          <button class="image-button" type="button" data-zoom="assets/teaser.jpg" aria-label="Enlarge the comparison between SCD and ECD">
+            <img src="assets/teaser.jpg" alt="Comparison between conventional Scene Change Detection and Environmental Change Detection" fetchpriority="high">
+          </button>
+          <figcaption>
+            <strong>Environmental Change Detection (ECD)</strong> replaces predefined query-reference pair in conventional SCD with a query image and a large reference database. The change detection system must discover and integrate the reference evidence needed to determine what changed.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-light" id="abstract">
+      <div class="container text-container">
+        <h2>Abstract</h2>
+        <p class="abstract-text">
+          Scene Change Detection (SCD) evaluates changes using predefined query-reference (i.e., present-past) image pairs. However, this formulation overlooks a critical dependency: the corresponding query-reference pair is assumed to be prepared in advance. In real-world applications, such as mobile robots, future query views cannot be known in advance, and thus their corresponding reference images cannot be predefined. To remove this dependency and push change detection toward more practical applications, we introduce Environmental Change Detection (ECD). A key aspect of ECD is to avoid unrealistically predefined and aligned query-reference pairs and instead retrieve environmental cues from an uncurated image database of reference scenes. To tackle this new challenging task, we additionally introduce an initial solution that enables change detection under unknown and imperfect query-reference conditions. The main idea of our solution is to retrieve multiple reference candidates and aggregate semantically rich representations for change detection. We further construct ECD benchmark sets by reformulating three standard change detection datasets. Extensive experimental results demonstrate the efficacy of our solution in both ECD and SCD.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container wide-container">
+        <h2>Method Overview</h2>
+        <figure class="research-figure">
+          <button class="image-button" type="button" data-zoom="assets/overview.jpg" aria-label="Enlarge the method overview">
+            <img src="assets/overview.jpg" alt="Overview of reference subset construction, environment mosaicing, semantic aggregation, and change detection" loading="lazy">
+          </button>
+          <figcaption>
+            A visual place recognition module first constructs a compact, query-specific reference subset. <br>
+            From this subset, the Environment Mosaic Composer constructs a query-oriented reference representation, and the semantic aggregator refines it for comparison with the query.
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="emc">
+      <div class="container wide-container">
+        <h2>Environment Mosaic Composer</h2>
+        <p class="section-lede">
+          EMC searches all retrieved references at multiple spatial scales and selects the most relevant patch for each query region. 
+        </p>
+
+        <figure class="research-figure compact-figure">
+          <button class="image-button" type="button" data-zoom="assets/EMC.jpg" aria-label="Enlarge the Environment Mosaic Composer architecture">
+            <img src="assets/EMC.jpg" alt="Architecture of the Environment Mosaic Composer" loading="lazy">
+          </button>
+        </figure>
+
+        <figure class="research-figure">
+          <button class="image-button" type="button" data-zoom="assets/emc_visualization.png" aria-label="Enlarge the mosaic visualization">
+            <img src="assets/emc_visualization.png" alt="Visualization of multi-scale mosaic reference representations" loading="lazy">
+          </button>
+          <figcaption>
+            The colored visualization indicates which retrieved reference contributes each patch. Finer grids approximate the query viewpoint, while the hierarchical design retains robust coarse-scale evidence.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <hr />
+
+    <section class="section" id="benchmark">
+      <div class="container wide-container">
+        <h2>ECD Benchmark Construction</h2>
+        <p class="section-lede">
+          The benchmark removes the conventional paired structure and shares one reference database across all queries. <br> 
+          We sparsify this database by retaining only every (s)-th reference image within each sequence. <br>
+          This stride-based sampling reduces environmental coverage and provides a controllable way to adjust task difficulty.
+        </p>
+        <figure class="research-figure">
+          <button class="image-button" type="button" data-zoom="assets/benchmark_construction.png" aria-label="Enlarge the benchmark construction examples">
+            <img src="assets/benchmark_construction.png" alt="Reference database sparsification examples for ChangeSim, VL-CMU-CD, and PSCD" loading="lazy">
+          </button>
+          <figcaption>Red boxes mark reference images retained at database stride <em>s</em> = 5.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <section class="section" id="qualitative">
+      <div class="container wide-container">
+        <h2>Qualitative Results</h2>
+        <figure class="research-figure">
+          <button class="image-button" type="button" data-zoom="assets/extreme_qualitative.png" aria-label="Enlarge the large-scale distractor experiment">
+            <img src="assets/extreme_qualitative.png" alt="Qualitative results with one reference per sequence and one million distractor images" loading="lazy">
+          </button>
+          <figcaption>
+            In an extreme setting with one reference image per sequence and 1,001,001 distractors, the retrieved subset contains both useful references and unrelated images. EMC selectively extracts relevant evidence and supports accurate change prediction.
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <section class="section" id="quantitative">
+      <div class="container wide-container">
+        <h2>Quantitative Results</h2>
+        <p class="section-lede">F1 score is used for all datasets. Higher is better.</p>
+
+        <div class="tabs" role="tablist" aria-label="Quantitative result categories" data-tab-group="quantitative-tabs">
+          <button class="tab-button is-active" type="button" role="tab" aria-selected="true" data-tab-target="quant-ecd">ECD Benchmark</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-target="quant-scd">Standard SCD</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-target="quant-analysis">Analysis</button>
+        </div>
+
+        <div class="tab-panels" data-tab-panels="quantitative-tabs">
+          <section id="quant-ecd" class="tab-panel is-active" role="tabpanel">
+
+            <div class="table-wrap">
+              <table>
+                <caption>ECD benchmark results</caption>
+                <thead><tr><th>Stride</th><th>Method</th><th>VL-CMU-CD</th><th>PSCD</th><th>ChangeSim</th><th>Average</th></tr></thead>
+                <tbody>
+                  <tr><td rowspan="2">1</td><td>RSCD</td><td>0.619</td><td>0.300</td><td>0.369</td><td>0.429</td></tr>
+                  <tr class="ours-row"><td>Ours</td><td>0.704</td><td>0.331</td><td>0.392</td><td>0.476</td></tr>
+                  <tr><td rowspan="2">3</td><td>RSCD</td><td>0.548</td><td>0.240</td><td>0.365</td><td>0.385</td></tr>
+                  <tr class="ours-row"><td>Ours</td><td>0.622</td><td>0.280</td><td>0.396</td><td>0.433</td></tr>
+                  <tr><td rowspan="2">5</td><td>RSCD</td><td>0.468</td><td>0.203</td><td>0.360</td><td>0.344</td></tr>
+                  <tr class="ours-row"><td>Ours</td><td>0.546</td><td>0.225</td><td>0.388</td><td>0.386</td></tr>
+                  <tr><td rowspan="2">10</td><td>RSCD</td><td>0.395</td><td>0.224</td><td>0.354</td><td>0.324</td></tr>
+                  <tr class="ours-row"><td>Ours</td><td>0.450</td><td>0.245</td><td>0.388</td><td>0.361</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="quant-scd" class="tab-panel" role="tabpanel" hidden>
+            <div class="table-wrap">
+              <table>
+                <caption>Results under the conventional paired SCD setting</caption>
+                <thead><tr><th>Method</th><th>VL-CMU-CD</th><th>PSCD</th><th>ChangeSim</th><th>Average</th><th>Time (ms)</th></tr></thead>
+                <tbody>
+                  <tr><td>DR-TANet</td><td>0.607</td><td>0.023</td><td>-</td><td>-</td><td>31.84*</td></tr>
+                  <tr><td>C-3PO</td><td>0.795</td><td>0.048</td><td>-</td><td>-</td><td>23.54*</td></tr>
+                  <tr><td>RSCD</td><td>0.795</td><td>0.337</td><td>0.344</td><td>0.492</td><td>31.14</td></tr>
+                  <tr class="ours-row"><td>Ours</td><td>0.791</td><td>0.347</td><td>0.372</td><td>0.503</td><td>36.21</td></tr>
+                </tbody>
+              </table>
+              <p class="table-note">* Scaled from values reported in the RSCD paper, following the paper's evaluation protocol.</p>
+            </div>
+          </section>
+
+          <section id="quant-analysis" class="tab-panel" role="tabpanel" hidden>
+            <div class="analysis-grid">
+              <article class="analysis-card">
+                <h3>Misalignment mitigation</h3>
+                <p class="analysis-subtitle">VL-CMU-CD, <em>s</em> = 1 / 5</p>
+                <div class="mini-bars">
+                  <div><span>Without alignment</span><b>0.619 / 0.468</b></div>
+                  <div><span>Homography</span><b>0.641 / 0.512</b></div>
+                  <div><span>Optical flow</span><b>0.604 / 0.467</b></div>
+                  <div class="best"><span>EMC</span><b>0.704 / 0.546</b></div>
+                </div>
+              </article>
+              <article class="analysis-card">
+                <h3>Multi-view fusion</h3>
+                <p class="analysis-subtitle">VL-CMU-CD, <em>s</em> = 1 / 5</p>
+                <div class="mini-bars">
+                  <div><span>Best single</span><b>0.619 / 0.468</b></div>
+                  <div><span>Average</span><b>0.586 / 0.382</b></div>
+                  <div><span>Concatenate</span><b>0.614 / 0.457</b></div>
+                  <div class="best"><span>EMC</span><b>0.704 / 0.546</b></div>
+                </div>
+              </article>
+              <article class="analysis-card">
+                <h3>Retrieval sensitivity</h3>
+                <p class="analysis-subtitle">VL-CMU-CD<sub>1</sub>, F1 / patch accuracy (%)</p>
+                <div class="mini-bars">
+                  <div class="best"><span>1 Oracle + 2 VPR</span><b>0.716 / 97.71</b></div>
+                  <div><span>3 VPR</span><b>0.704 / 97.57</b></div>
+                  <div><span>2 VPR + 1 distractor</span><b>0.695 / 96.93</b></div>
+                  <div><span>1 VPR + 2 distractors</span><b>0.663 / 95.58</b></div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="bibtex">
+      <div class="container text-container">
+        <h2>BibTeX</h2>
+        <div class="citation-box">
+          <button class="copy-button" type="button" data-copy-target="bibtex-code" aria-label="Copy BibTeX citation">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h11v12H8zM5 4h11v4M5 4v12h3"/></svg>
+            <span>Copy</span>
+          </button>
+          <pre><code id="bibtex-code">@inproceedings{cho2026environmental,
+  title     = {Environmental Change Detection for Real-World Change Analysis},
+  author    = {Cho, Kyusik and Woo, Suhan and Seong, Hongje and Kim, Euntai},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026},
+  url       = {https://github.com/kyusik-cho/ECD}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <section class="affiliation-logos">
+    <div class="container is-max-desktop">
+      <div class="logo-row">
+        <a href="https://eccv.ecva.net/Conferences/2026" target="_blank" rel="noopener noreferrer" aria-label="ECCV 2026" class="logo-eccv">
+          <img src="assets/logo_eccv2026.svg" alt="ECCV 2026" loading="lazy">
+        </a>
+        <a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="Yonsei University" class="logo-yonsei">
+          <img src="assets/logo_yonsei.png" alt="Yonsei University" loading="lazy">
+        </a>
+        <a href="https://cilab.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="CILAB">
+          <img src="assets/cilab.png" alt="CILAB" loading="lazy">
+        </a>
+        <a href="https://cvlab.uos.ac.kr//" target="_blank" rel="noopener noreferrer" aria-label="UoS" class="logo-eccv">
+          <img src="assets/logo_UoS.png" alt="University of Seoul" loading="lazy">
+        </a>
+        <a href="https://kist.re.kr/eng/index.do" target="_blank" rel="noopener noreferrer" aria-label="KIST">
+          <img src="assets/logo_kist.jpg" alt="KIST" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+  
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. <br>
+              This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
